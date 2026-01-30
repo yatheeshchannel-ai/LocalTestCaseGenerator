@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Case Generator | AI Powered</title>
+    <meta name="description" content="Generate comprehensive test cases instantly using local AI.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Highlight.js for Syntax Highlighting -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="icon-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <h1>Test Case <span class="highlight">Generator</span></h1>
+            </div>
+            <div class="model-selector-wrapper">
+                <select id="model-select" class="model-dropdown">
+                    <option value="llama3.2:3b">Llama 3.2 (3B)</option>
+                    <option value="mistral">Mistral</option>
+                    <option value="codellama">CodeLlama</option>
+                    <option value="llama2">Llama 2</option>
+                </select>
+                <div class="status-badge" id="model-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section glass-panel">
+                <div class="panel-header">
+                    <h2>Input Source</h2>
+                    <p>Paste your code, requirement, or API spec below.</p>
+                </div>
+                <div class="editor-wrapper">
+                    <textarea id="input-text"
+                        placeholder="Give your requirement... (e.g. 'Write a python function to calculate fibonacci sequence and test it')"></textarea>
+                </div>
+                <div class="action-area">
+                    <button id="generate-btn" class="btn-primary">
+                        <span class="btn-text">Generate Test Cases</span>
+                        <div class="loader-spinner hidden"></div>
+                    </button>
+                    <button id="clear-btn" class="btn-secondary">Clear</button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section glass-panel hidden" id="output-panel">
+                <div class="panel-header">
+                    <h2>Generated Tests</h2>
+                    <div class="actions">
+                        <button class="btn-icon" id="copy-btn" title="Copy to Clipboard">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-container">
+                    <pre><code class="language-gherkin" id="result-code">
+<!-- Code will appear here -->
+                    </code></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Powered by local Ollama Instance • 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
